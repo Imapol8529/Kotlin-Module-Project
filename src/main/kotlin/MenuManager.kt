@@ -40,25 +40,27 @@ class MenuManager {
         if ((archiveList.archives.isEmpty())) {
             println("\nСписок архивов пуст\n")
             startMenu()
+        } else {
+            val archiveItems = archiveList.archives.mapIndexed { _, archive ->
+                archive.name to { showArchiveMenu(archive) }
+            } + ("Назад в главное меню" to { startMenu() })
+            showMenu("\nВЫБЕРИТЕ АРХИВ:", archiveItems)
         }
-        val archiveItems = archiveList.archives.mapIndexed { _, archive ->
-            archive.name to { showArchiveMenu(archive) }
-        } + ("Назад в главное меню" to { startMenu() })
-        showMenu("\nВЫБЕРИТЕ АРХИВ:", archiveItems)
     }
 
     fun viewNoteList(archive: Archive) {
         if (archive.notes.isEmpty()) {
             println("\nСписок заметок пуст\n")
             showArchiveMenu(archive)
+        } else {
+            val noteItems = archive.notes.mapIndexed { _, note ->
+                note.name to {
+                    showNote(note)
+                    viewNoteList(archive)
+                }
+            } + ("Назад к списку архивов" to { viewArchivesList() })
+            showMenu("\nСПИСОК ЗАМЕТОК", noteItems)
         }
-        val noteItems = archive.notes.mapIndexed { _, note ->
-            note.name to {
-                showNote(note)
-                viewNoteList(archive)
-            }
-        } + ("Назад к списку архивов" to { viewArchivesList() })
-        showMenu("\nСПИСОК ЗАМЕТОК", noteItems)
     }
 
     fun createArchive() {

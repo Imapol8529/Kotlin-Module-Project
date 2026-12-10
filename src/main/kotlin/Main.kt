@@ -22,7 +22,7 @@ fun startMenu() {
 }
 
 fun closeProgram() {
-    println("Завершение программы")
+    println("\nЗавершение программы")
     return
 }
 
